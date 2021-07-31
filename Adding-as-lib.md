@@ -22,7 +22,6 @@ apply plugin: 'idea'
 buildscript {
     repositories {
         mavenCentral()
-        gradlePluginPortal()
         maven {
             name = "forge"
             url = "https://maven.minecraftforge.net/"
