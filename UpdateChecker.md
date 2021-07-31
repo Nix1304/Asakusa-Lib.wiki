@@ -1,4 +1,4 @@
-`UpdateInfo`
+## `UpdateInfo`
 
 `homepage`: String
 `modVersionRecommended`: String
