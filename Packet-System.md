@@ -3,7 +3,7 @@ You need to create a class that extends a `BaseMessage`. In generic put this cla
 
 Inside class create another class, that extends `BaseMessageHandler`. In generic put your message class. In Handler you can override two methods: `client` and `server`. `client` calls when packet on client, `server` calls when a packet on the server.
 
-You can mark a class with `@Packet`. That will auto-register it.
+You can mark a class with `@Packet(side: Side)`. That will auto-register it.
 
 Example:
 
