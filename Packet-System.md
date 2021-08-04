@@ -1,7 +1,5 @@
-This library provides an advanced packet system. It's add a 2 class: `BaseMessage<T: Any>` and `BaseMessageHandler<T: BaseMessage>`.
-You need to create a class that extends a `BaseMessage`. In generic put this class. Add needed variables in the class body, then create an empty constructor and constructors that you need.
-
-Inside class create another class, that extends `BaseMessageHandler`. In generic put your message class. In Handler you can override two methods: `client` and `server`. `client` calls when packet on client, `server` calls when a packet on the server.
+This library provides an advanced packet system. It adds just a 1 class: `BaseMessage<T: Any>`.
+You need to create a class that extends a `BaseMessage`. In generic put this class. Add needed variables in the class body, then create an empty constructor and constructors that you need. You can override two methods: `client` and `server`. `client` calls when packet on client, `server` calls when a packet on the server.
 
 You can mark a class with `@Packet(side: Side)`. That will auto-register it.
 
@@ -19,10 +17,8 @@ class TestMessage: BaseMessage<TestMessage> {
     }
     constructor(): this("", 0)
 
-    class Handler: BaseMessageHandler<TestMessage>() {
-        override fun client(msg: TestMessage, handler: NetHandlerPlayClient) {
-            println(StatCollector.translateToLocal(msg.data?.toSend))
-        }
+    override fun client(msg: TestMessage, handler: NetHandlerPlayClient) {
+        println(StatCollector.translateToLocal(msg.data?.toSend))
     }
 }
 
